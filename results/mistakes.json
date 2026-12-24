@@ -1,0 +1,18 @@
+{
+ "learn from the past, test on the future": {
+  "average precision": 0.78,
+  "frauds in the test": "0.12%"
+ },
+ "shuffle first, then split": {
+  "average precision": 0.867,
+  "frauds in the test": "0.17%"
+ },
+ "invent frauds, shuffle, then split": {
+  "average precision": 0.999,
+  "frauds in the test": "50.00%"
+ },
+ "invent frauds in the past only, test on the future": {
+  "average precision": 0.778,
+  "frauds in the test": "0.12%"
+ }
+}
