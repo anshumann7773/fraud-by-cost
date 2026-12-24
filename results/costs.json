@@ -1,0 +1,245 @@
+{
+ "payments": 139490,
+ "frauds": 201,
+ "stolen": 26122,
+ "costs": {
+  "block": 10,
+  "fee": 20
+ },
+ "nothing": 30142,
+ "accuracy of doing nothing": 0.99856,
+ "quality": {
+  "logistic": {
+   "average precision": 0.718,
+   "roc auc": 0.971,
+   "accuracy": 0.99917,
+   "frauds expected, raw": 218,
+   "frauds expected, calibrated": 211
+  },
+  "logistic, weighted": {
+   "average precision": 0.765,
+   "roc auc": 0.979,
+   "accuracy": 0.96316,
+   "frauds expected, raw": 12650,
+   "frauds expected, calibrated": 235
+  },
+  "boosted trees": {
+   "average precision": 0.772,
+   "roc auc": 0.981,
+   "accuracy": 0.9995,
+   "frauds expected, raw": 215,
+   "frauds expected, calibrated": 217
+  },
+  "extra trees": {
+   "average precision": 0.8,
+   "roc auc": 0.967,
+   "accuracy": 0.99945,
+   "frauds expected, raw": 253,
+   "frauds expected, calibrated": 192
+  }
+ },
+ "rules": [
+  {
+   "model": "logistic",
+   "rule": "score above 0.5",
+   "cost": 18657,
+   "low": 12840,
+   "high": 24743,
+   "blocked": 135,
+   "frauds caught": 110,
+   "good customers blocked": 25,
+   "money saved": 0.365
+  },
+  {
+   "model": "logistic",
+   "rule": "best threshold",
+   "cost": 13807,
+   "low": 8979,
+   "high": 18981,
+   "blocked": 372,
+   "frauds caught": 156,
+   "good customers blocked": 216,
+   "money saved": 0.589
+  },
+  {
+   "model": "logistic",
+   "rule": "by amount, raw score",
+   "cost": 13381,
+   "low": 8539,
+   "high": 18521,
+   "blocked": 268,
+   "frauds caught": 134,
+   "good customers blocked": 134,
+   "money saved": 0.59
+  },
+  {
+   "model": "logistic",
+   "rule": "by amount, calibrated",
+   "cost": 14291,
+   "low": 9410,
+   "high": 19601,
+   "blocked": 221,
+   "frauds caught": 120,
+   "good customers blocked": 101,
+   "money saved": 0.554
+  },
+  {
+   "model": "logistic, weighted",
+   "rule": "score above 0.5",
+   "cost": 58120,
+   "low": 53856,
+   "high": 62882,
+   "blocked": 5302,
+   "frauds caught": 182,
+   "good customers blocked": 5120,
+   "money saved": 0.75
+  },
+  {
+   "model": "logistic, weighted",
+   "rule": "best threshold",
+   "cost": 11476,
+   "low": 6738,
+   "high": 16692,
+   "blocked": 251,
+   "frauds caught": 157,
+   "good customers blocked": 94,
+   "money saved": 0.63
+  },
+  {
+   "model": "logistic, weighted",
+   "rule": "by amount, raw score",
+   "cost": 284899,
+   "low": 281956,
+   "high": 287697,
+   "blocked": 28643,
+   "frauds caught": 191,
+   "good customers blocked": 28452,
+   "money saved": 0.993
+  },
+  {
+   "model": "logistic, weighted",
+   "rule": "by amount, calibrated",
+   "cost": 11991,
+   "low": 7320,
+   "high": 17214,
+   "blocked": 317,
+   "frauds caught": 154,
+   "good customers blocked": 163,
+   "money saved": 0.639
+  },
+  {
+   "model": "boosted trees",
+   "rule": "score above 0.5",
+   "cost": 12255,
+   "low": 7314,
+   "high": 17710,
+   "blocked": 161,
+   "frauds caught": 146,
+   "good customers blocked": 15,
+   "money saved": 0.579
+  },
+  {
+   "model": "boosted trees",
+   "rule": "best threshold",
+   "cost": 12679,
+   "low": 8078,
+   "high": 17851,
+   "blocked": 461,
+   "frauds caught": 161,
+   "good customers blocked": 300,
+   "money saved": 0.66
+  },
+  {
+   "model": "boosted trees",
+   "rule": "by amount, raw score",
+   "cost": 11446,
+   "low": 6813,
+   "high": 16558,
+   "blocked": 322,
+   "frauds caught": 156,
+   "good customers blocked": 166,
+   "money saved": 0.66
+  },
+  {
+   "model": "boosted trees",
+   "rule": "by amount, calibrated",
+   "cost": 11506,
+   "low": 6859,
+   "high": 16646,
+   "blocked": 328,
+   "frauds caught": 156,
+   "good customers blocked": 172,
+   "money saved": 0.66
+  },
+  {
+   "model": "extra trees",
+   "rule": "score above 0.5",
+   "cost": 12882,
+   "low": 7857,
+   "high": 18287,
+   "blocked": 172,
+   "frauds caught": 148,
+   "good customers blocked": 24,
+   "money saved": 0.557
+  },
+  {
+   "model": "extra trees",
+   "rule": "best threshold",
+   "cost": 10942,
+   "low": 6272,
+   "high": 16155,
+   "blocked": 207,
+   "frauds caught": 160,
+   "good customers blocked": 47,
+   "money saved": 0.63
+  },
+  {
+   "model": "extra trees",
+   "rule": "by amount, raw score",
+   "cost": 11374,
+   "low": 7415,
+   "high": 15986,
+   "blocked": 606,
+   "frauds caught": 164,
+   "good customers blocked": 442,
+   "money saved": 0.762
+  },
+  {
+   "model": "extra trees",
+   "rule": "by amount, calibrated",
+   "cost": 12148,
+   "low": 7708,
+   "high": 17115,
+   "blocked": 515,
+   "frauds caught": 155,
+   "good customers blocked": 360,
+   "money saved": 0.708
+  }
+ ],
+ "by amount against best threshold": {
+  "logistic": {
+   "low": -172,
+   "middle": 465,
+   "high": 1243,
+   "cheaper in": 0.119
+  },
+  "logistic, weighted": {
+   "low": -39,
+   "middle": 559,
+   "high": 924,
+   "cheaper in": 0.056
+  },
+  "boosted trees": {
+   "low": -1488,
+   "middle": -1176,
+   "high": -879,
+   "cheaper in": 1.0
+  },
+  "extra trees": {
+   "low": -868,
+   "middle": 1294,
+   "high": 2905,
+   "cheaper in": 0.153
+  }
+ }
+}
