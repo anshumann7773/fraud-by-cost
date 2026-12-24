@@ -132,3 +132,5 @@ To learn the subject with this project, read [docs/study.md](docs/study.md).
 Probability with Undersampling for Unbalanced Classification*, IEEE CIDM 2015.
 
 The code has the MIT licence. The fonts in `web/fonts` have the SIL Open Font License.
+
+I built this project with the help of an AI coding assistant.
