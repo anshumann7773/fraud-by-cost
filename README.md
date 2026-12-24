@@ -3,6 +3,10 @@
 **A fraud model can find 9 of 10 frauds, be right in 96% of all cases, and still cost twice as much as having no model.**
 This project measures fraud detection in euros, on 283,726 real card payments, and shows where the money gets lost.
 
+**[Try it in your browser](https://anshumann7773.github.io/fraud-by-cost/)**
+
+[![All payments by amount and suspicion, with the line above which they are blocked, and the bill](docs/page.jpg)](https://anshumann7773.github.io/fraud-by-cost/)
+
 ## The bill
 
 Missing a fraud costs its amount, plus €20 for handling the complaint. Stopping a good customer costs €10. These are my
@@ -55,6 +59,21 @@ really worth here: nothing.
 
 And accuracy? Blocking nothing is right in 99.86% of all cases.
 
+## The answers come late
+
+A bank hears about a fraud when the customer complains. So I let the models learn only from payments that are old enough
+(`fraud/delay.py`). Each of them uses its best threshold from the past:
+
+| The bank hears about a fraud | Logistic regression, weighted | Boosted trees |
+|---|---:|---:|
+| at once | €11,476 | €12,679 |
+| 6 hours later | €11,869 | €14,428 |
+| 12 hours later | €12,187 | €14,879 |
+| 18 hours later | €13,576 | €16,049 |
+
+With 18 hours, the extra cost is €460 to €3,629 and €1,223 to €5,820 (90% of resamples). Part of that is simply less data to
+learn from. Real delays are weeks, and two days of data can't show those.
+
 ## How the test works
 
 - **Only the past.** The second day is cut into four windows of six hours. For each one, the model learns from everything
@@ -72,6 +91,7 @@ pip install -r requirements.txt
 python -m fraud.score       # downloads 151 MB once, then takes about 90 seconds
 python -m fraud.report      # the bills
 python -m fraud.mistakes    # the three ways to fool yourself
+python -m fraud.delay       # what late answers cost
 ```
 
 The page in `web/` shows all payments of the second day. Draw your own line and read your bill:
@@ -90,14 +110,15 @@ pip install -r requirements-dev.txt && pytest && node --test tests/web.test.js
 | `fraud/score.py` | scores every payment with models that only know the past |
 | `fraud/report.py` | the bills and their ranges |
 | `fraud/mistakes.py` | testing the wrong way, on purpose |
+| `fraud/delay.py` | learning from answers that come late |
 
 To learn the subject with this project, read [docs/study.md](docs/study.md).
 
 ## What it doesn't prove
 
 - **Two days are not a year.** Fraudsters change their methods, and nothing here can show how fast a model gets old.
-- **The answers come too early.** The model learns from frauds of an hour ago. A real bank hears about many of them only weeks
-  later.
+- **The answers come too early.** Except in the table about delays, the models learn from frauds of an hour ago. A real bank
+  hears about many of them only weeks later.
 - **Small frauds are often tests** of a stolen card, before a large one. Here each payment stands alone, so a missed €1
   looks cheap.
 - **Nobody can explain the features.** The bank hid their meaning (V1 to V28), so there are no reasons for a decision.
