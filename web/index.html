@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fraud by cost: which payments would you block?</title>
+  <meta name="description" content="139,490 real card payments, 201 of them frauds. Choose which to block, and get the bill for your mistakes.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 2h22v28l-4-3-3.500 3-3.500-3-3.500 3-3.500-3-4 3z' fill='%233d2a78'/><path d='M10 10h12M10 16h7' stroke='white' stroke-width='3'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Which payments would you block?</h1>
+    <p>These are 139,490 real card payments from one day. 201 are frauds, shown in orange. Every fraud you miss costs money,
+      and so does every good customer you stop. Choose a rule and read your bill.</p>
+  </header>
+  <main>
+    <div class="desk">
+      <figure>
+        <div class="plot"><canvas id="plot" role="img" aria-label="Every payment by amount and by how suspicious it looks. The shaded area is blocked."></canvas></div>
+        <figcaption>Each dot is a payment: how large it is, and how likely the model thinks it is a fraud. Everything in the
+          shaded area is blocked.</figcaption>
+      </figure>
+      <aside class="receipt" aria-live="polite">
+        <h2>Your bill</h2>
+        <table id="bill"></table>
+        <p id="verdict"></p>
+      </aside>
+    </div>
+
+    <form id="controls">
+      <fieldset>
+        <legend>Your rule</legend>
+        <label><input type="radio" name="rule" value="nothing"> Block nothing</label>
+        <label><input type="radio" name="rule" value="line" checked> Block above one line</label>
+        <label><input type="radio" name="rule" value="amount"> Look at the amount too</label>
+      </fieldset>
+      <fieldset>
+        <legend>The model's probabilities</legend>
+        <label><input type="radio" name="score" value="raw" checked> As they come from the model</label>
+        <label><input type="radio" name="score" value="honest"> Calibrated, so that 30% means 30%</label>
+      </fieldset>
+      <fieldset>
+        <legend>Your numbers</legend>
+        <label class="slide" id="line-box">The line is at <output id="line-out"></output><input type="range" id="line" min="-9" max="9" step="0.1" value="0"></label>
+        <label class="slide">Stopping a good customer costs <output id="block-out"></output><input type="range" id="block" min="1" max="50" value="10"></label>
+        <label class="slide">Handling a missed fraud costs <output id="fee-out"></output><input type="range" id="fee" min="0" max="100" step="5" value="20"></label>
+      </fieldset>
+    </form>
+
+    <section>
+      <h2>Three things to try</h2>
+      <dl>
+        <dt><button type="button" data-try="line raw">Do what the tutorials do</button></dt>
+        <dd>The model was trained with class weights, and everything above 50% is blocked. It finds 9 of 10 frauds. Look at
+          the bill, though.</dd>
+        <dt><button type="button" data-try="amount raw">Think about the money, but trust the model</button></dt>
+        <dd>A payment is blocked if letting it through is expected to cost more. That is the right idea, but class weights
+          make the model shout: it expects 12,650 frauds, and there are 201.</dd>
+        <dt><button type="button" data-try="amount honest">Calibrate first</button></dt>
+        <dd>Same model, same rule. A second, tiny model learns what the scores really mean. The dots sink to where they
+          belong.</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>What you see here</h2>
+      <p>The model learned only from payments that happened earlier. You choose your line after seeing the frauds, which no
+        bank can do, so a perfect line here is luck. The costs are assumptions. Change them to your own.</p>
+      <p>The payments were made by European cards in September 2013. They were published by Worldline and the Machine Learning
+        Group of ULB in Brussels.</p>
+      <p><a href="https://github.com/anshumann7773/fraud-by-cost">Read the code, all results and what they don't prove</a></p>
+    </section>
+  </main>
+</body>
+</html>
