@@ -1,0 +1,74 @@
+[
+ {
+  "model": "logistic, weighted",
+  "hours late": 0,
+  "cost": 11476,
+  "frauds caught": 157,
+  "good customers blocked": 94,
+  "extra low": 0,
+  "extra high": 0
+ },
+ {
+  "model": "logistic, weighted",
+  "hours late": 6,
+  "cost": 11869,
+  "frauds caught": 152,
+  "good customers blocked": 115,
+  "extra low": -230,
+  "extra high": 1047
+ },
+ {
+  "model": "logistic, weighted",
+  "hours late": 12,
+  "cost": 12187,
+  "frauds caught": 155,
+  "good customers blocked": 184,
+  "extra low": -505,
+  "extra high": 1643
+ },
+ {
+  "model": "logistic, weighted",
+  "hours late": 18,
+  "cost": 13576,
+  "frauds caught": 153,
+  "good customers blocked": 215,
+  "extra low": 460,
+  "extra high": 3629
+ },
+ {
+  "model": "boosted trees",
+  "hours late": 0,
+  "cost": 12679,
+  "frauds caught": 161,
+  "good customers blocked": 300,
+  "extra low": 0,
+  "extra high": 0
+ },
+ {
+  "model": "boosted trees",
+  "hours late": 6,
+  "cost": 14428,
+  "frauds caught": 161,
+  "good customers blocked": 418,
+  "extra low": 970,
+  "extra high": 2920
+ },
+ {
+  "model": "boosted trees",
+  "hours late": 12,
+  "cost": 14879,
+  "frauds caught": 163,
+  "good customers blocked": 525,
+  "extra low": 1848,
+  "extra high": 2584
+ },
+ {
+  "model": "boosted trees",
+  "hours late": 18,
+  "cost": 16049,
+  "frauds caught": 152,
+  "good customers blocked": 336,
+  "extra low": 1223,
+  "extra high": 5820
+ }
+]

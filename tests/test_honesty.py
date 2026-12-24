@@ -7,6 +7,7 @@ import pytest
 from fraud import score
 from fraud.data import FEATURES, prepare, read_arff
 from fraud.decide import Costs
+from fraud.delay import heard_of
 from fraud.mistakes import smote
 from fraud.report import report, resample
 
@@ -85,3 +86,9 @@ def test_smote_stays_between_its_neighbours():
     x = np.random.default_rng(0).normal(size=(30, 3))
     made = smote(x, 500)
     assert made.shape == (500, 3) and (made >= x.min(0)).all() and (made <= x.max(0)).all()
+
+
+def test_late_answers_are_not_used(payments):
+    known = heard_of(payments, 30, 12)
+    past = known[known.Hour < 30]
+    assert past.Hour.max() < 18 and len(known[known.Hour >= 30]) == (payments.Hour >= 30).sum()
